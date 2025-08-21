@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Flask Token</title>
+</head>
+<body>
+  <h1>Token Test</h1>
+  <textarea id="token" rows="6" cols="100" placeholder="Paste your access token here..."></textarea><br>
+  <button onclick="callApi()">Call Flask API</button>
+  <pre id="result"></pre>
+
+  <script>
+    async function callApi() {
+      const token = document.getElementById("token").value;
+
+      const response = await fetch("/", {
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
+      });
+
+      const data = await response.json();
+      document.getElementById("result").textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
