@@ -1,0 +1,5 @@
+#@echo "Logging into Docker Hub..."
+#@echo  $DOCKER_TOKEN |docker login --username $DOCKER_USER --password-stdin
+#@docker scout recommendations mywebapp:latest
+docker login -u csci8405jg01
+Password: 

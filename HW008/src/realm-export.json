@@ -1,0 +1,34 @@
+{
+  "realm": "CentralIAM",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "intranet",
+      "publicClient": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["*"],
+      "webOrigins": ["+"],
+      "baseUrl": "http://localhost:5000",
+      "protocol": "openid-connect",
+      "fullScopeAllowed": true
+    }
+  ],
+  "users": [
+    {
+      "username": "Josh",
+      "enabled": true,
+      "email": "josh@nowhere.com",
+      "emailVerified": true,
+      "firstName": "Josh",
+      "lastName": "Stark",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "abcde123",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
+
