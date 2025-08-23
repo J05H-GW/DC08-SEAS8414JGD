@@ -28,36 +28,36 @@ This project integrates AutoML, Model Interpretability, and Generative AI into a
 **Main Files**:
 
 - **Scripts**
-  - [`HW009/1_train_and_export.py`](./HW009/1_train_and_export.py) — Trains **H2O AutoML**, exports **MOJO** (`model/DGA_Leader.zip`), and saves a **binary model** as fallback.
-  - [`HW009/2_analyze_domain.py`](./HW009/2_analyze_domain.py) — Analyzes a single domain: feature extraction, prediction, explanations, and **playbook** generation (Gemini or offline template).
-  - [`HW009/3_batch_analyze.py`](./HW009/3_batch_analyze.py) — **Batch** inference from CSV (`--csv_in`), writes CSV/JSONL and (optionally) a Markdown playbook per domain.
+  - [`HW009/prescriptive-dga-detector1_train_and_export.py`](./HW009/prescriptive-dga-detector1_train_and_export.py) — Trains **H2O AutoML**, exports **MOJO** (`model/DGA_Leader.zip`), and saves a **binary model** as fallback.
+  - [`HW009/prescriptive-dga-detector2_analyze_domain.py`](./HW009/prescriptive-dga-detector2_analyze_domain.py) — Analyzes a single domain: feature extraction, prediction, explanations, and **playbook** generation (Gemini or offline template).
+  - [`HW009/prescriptive-dga-detector3_batch_analyze.py`](./HW009/prescriptive-dga-detector3_batch_analyze.py) — **Batch** inference from CSV (`--csv_in`), writes CSV/JSONL and (optionally) a Markdown playbook per domain.
 
 - **Source**
-  - [`HW009/src/features.py`](./HW009/src/features.py) — Lexical features: `length`, Shannon `entropy`, `digit_ratio`, `vowel_ratio`, `has_hyphen`, `unique_chars`, `consonant_run_max`, `char_diversity`.
-  - [`HW009/src/explain.py`](./HW009/src/explain.py) — Structured summary of contributions: **risk drivers** and **benign signals**.
-  - [`HW009/src/genai_bridge.py`](./HW009/src/genai_bridge.py) — Prompting to Google Generative AI (reads `GOOGLE_API_KEY` from `.env`) with an offline fallback.
-  - [`HW009/src/utils.py`](./HW009/src/utils.py) — Utilities (Shannon entropy, lightweight domain validation).
+  - [`HW009/prescriptive-dga-detectorsrc/features.py`](./HW009/prescriptive-dga-detectorsrc/features.py) — Lexical features: `length`, Shannon `entropy`, `digit_ratio`, `vowel_ratio`, `has_hyphen`, `unique_chars`, `consonant_run_max`, `char_diversity`.
+  - [`HW009/prescriptive-dga-detectorsrc/explain.py`](./HW009/prescriptive-dga-detectorsrc/explain.py) — Structured summary of contributions: **risk drivers** and **benign signals**.
+  - [`HW009/prescriptive-dga-detectorsrc/genai_bridge.py`](./HW009/prescriptive-dga-detectorsrc/genai_bridge.py) — Prompting to Google Generative AI (reads `GOOGLE_API_KEY` from `.env`) with an offline fallback.
+  - [`HW009/prescriptive-dga-detectorsrc/utils.py`](./HW009/prescriptive-dga-detectorsrc/utils.py) — Utilities (Shannon entropy, lightweight domain validation).
 
 - **Data**
-  - [`HW009/data/dga_demo.csv`](./HW009/data/dga_demo.csv) — Minimal demo dataset (`domain,label`).
-  - [`HW009/data/domains_to_check.csv`](./HW009/data/domains_to_check.csv) — Example input for batch analysis (`domain`).
+  - [`HW009/prescriptive-dga-detectordata/dga_demo.csv`](./HW009/prescriptive-dga-detectordata/dga_demo.csv) — Minimal demo dataset (`domain,label`).
+  - [`HW009/prescriptive-dga-detectordata/domains_to_check.csv`](./HW009/prescriptive-dga-detectordata/domains_to_check.csv) — Example input for batch analysis (`domain`).
 
 - **Tools**
-  - [`HW009/tools/make_synth_dataset.py`](./HW009/tools/make_synth_dataset.py) — Generates a synthetic dataset for training when needed:  
+  - [`HW009/prescriptive-dga-detectortools/make_synth_dataset.py`](./HW009/prescriptive-dga-detectortools/make_synth_dataset.py) — Generates a synthetic dataset for training when needed:  
     `make synth N=1000 OUT=data/dga_synth.csv RATIO_DGA=0.5`.
 
 - **Execution / DevOps**
-  - [`HW009/Makefile`](./HW009/Makefile) — Shortcuts: `setup`, `train`, `analyze`, `batch-analyze`, `synth`, `docker-*`.
-  - [`HW009/Dockerfile`](./HW009/Dockerfile) and [`HW009/.dockerignore`](./HW009/.dockerignore) — Container image with Python 3.11 + OpenJDK 17 (required by H2O).
-  - [`HW009/.env.example`](./HW009/.env.example) — Template for `GOOGLE_API_KEY` (and optional `GENAI_MODEL`).
+  - [`HW009/prescriptive-dga-detectorMakefile`](./HW009/prescriptive-dga-detectorMakefile) — Shortcuts: `setup`, `train`, `analyze`, `batch-analyze`, `synth`, `docker-*`.
+  - [`HW009/prescriptive-dga-detectorDockerfile`](./HW009/prescriptive-dga-detectorDockerfile) and [`HW009/prescriptive-dga-detector.dockerignore`](./HW009/prescriptive-dga-detector.dockerignore) — Container image with Python 3.11 + OpenJDK 17 (required by H2O).
+  - [`HW009/prescriptive-dga-detector.env.example`](./HW009/prescriptive-dga-detector.env.example) — Template for `GOOGLE_API_KEY` (and optional `GENAI_MODEL`).
 
 - **CI & Testing**
   - [`.github/workflows/lint.yml`](./.github/workflows/lint.yml) — Linting with **Ruff** on each push/PR.
   - [`.github/workflows/tests.yml`](./.github/workflows/tests.yml) — **PyTest** for pure modules (no Java/H2O required).
-  - [`HW009/tests/test_features.py`](./HW009/tests/test_features.py), [`HW009/tests/test_explain.py`](./HW009/tests/test_explain.py) — Unit tests.
+  - [`HW009/prescriptive-dga-detectortests/test_features.py`](./HW009/prescriptive-dga-detectortests/test_features.py), [`HW009/prescriptive-dga-detectortests/test_explain.py`](./HW009/prescriptive-dga-detectortests/test_explain.py) — Unit tests.
 
 - **Docs**
-  - [`HW009/README.md`](./HW009/README.md) — Goals, architecture, **Quickstart**, **CSV batch** usage, **Docker**, troubleshooting for small datasets, and **testing** guide.
+  - [`HW009/prescriptive-dga-detectorREADME.md`](./HW009/prescriptive-dga-detectorREADME.md) — Goals, architecture, **Quickstart**, **CSV batch** usage, **Docker**, troubleshooting for small datasets, and **testing** guide.
 
 ---
 
