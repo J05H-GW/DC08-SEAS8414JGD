@@ -1,0 +1,11 @@
+printf "%s\n" \
+".env" \
+".env.*" \
+"*.key" \
+"*.pem" \
+"secrets.*" \
+"__pycache__/" \
+".ipynb_checkpoints/" \
+".DS_Store" \
+"*.pyc" \
+> .gitignore

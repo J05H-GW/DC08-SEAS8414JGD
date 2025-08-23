@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+*.log
+h2ologs/
+h2o_*.log
+results/
+model/*.jar
+model/*.bin
+model/leader_path.txt
+.DS_Store
+Thumbs.db
